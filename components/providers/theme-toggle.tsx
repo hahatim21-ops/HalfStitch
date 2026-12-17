@@ -4,9 +4,6 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { safeLocal } from "@/lib/utils";
 
-/** Inline script for <head>: applies the saved theme before first paint (dark by default). */
-export const themeScript = `(function(){try{var t=localStorage.getItem('hs-theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}})();`;
-
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   useEffect(() => {

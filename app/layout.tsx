@@ -4,7 +4,7 @@ import { MotionConfig } from "motion/react";
 import "./globals.css";
 import { StudioProvider } from "@/components/providers/studio-provider";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
-import { themeScript } from "@/components/providers/theme-toggle";
+import { themeScript, seenScript } from "@/lib/head-scripts";
 import { Preloader } from "@/components/motion/preloader";
 import { Cursor } from "@/components/motion/cursor";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
@@ -30,8 +30,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#0B0B0C",
 };
-
-const seenScript = `(function(){try{if(sessionStorage.getItem('hs-seen')){document.documentElement.classList.add('hs-seen')}}catch(e){}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
